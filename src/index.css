@@ -1,0 +1,540 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background: #f5f7fa;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar {
+  width: 390px;
+  height: 100%;
+  padding: 22px;
+
+  background: white;
+
+  overflow-y: auto;
+
+  box-shadow:
+    3px 0 20px
+    rgba(0, 0, 0, 0.08);
+
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00c853,
+      #00a844
+    );
+
+  color: white;
+  font-size: 25px;
+}
+
+.brand h1 {
+  margin: 0;
+
+  font-size: 24px;
+
+  color: #111827;
+}
+
+.brand p {
+  margin: 3px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+/* ==========================
+   SEARCH
+========================== */
+
+.search {
+  display: flex;
+
+  margin-bottom: 12px;
+
+  border:
+    1px solid #dfe3e8;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.search input {
+  flex: 1;
+
+  border: 0;
+  outline: none;
+
+  padding: 13px;
+
+  font-size: 14px;
+}
+
+.search button {
+  width: 48px;
+
+  border: 0;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+/* ==========================
+   INSTRUCTION
+========================== */
+
+.instruction {
+  padding: 12px;
+
+  border-radius: 10px;
+
+  background: #eff6ff;
+
+  color: #1d4ed8;
+
+  font-size: 13px;
+
+  margin-bottom: 14px;
+}
+
+/* ==========================
+   LOCATIONS
+========================== */
+
+.location {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px;
+
+  margin-bottom: 8px;
+
+  border:
+    1px solid #e5e7eb;
+
+  border-radius: 12px;
+}
+
+.location-icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: white;
+
+  font-weight: bold;
+}
+
+.location-icon.start {
+  background: #2563eb;
+}
+
+.location-icon.destination {
+  background: #ef4444;
+}
+
+.location small {
+  display: block;
+
+  color: #6b7280;
+
+  font-size: 11px;
+
+  margin-bottom: 3px;
+}
+
+.location strong {
+  display: block;
+
+  font-size: 13px;
+
+  color: #111827;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.find-button {
+  width: 100%;
+
+  border: 0;
+
+  padding: 15px;
+
+  margin-top: 8px;
+
+  border-radius: 12px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #00c853,
+      #00a844
+    );
+
+  font-weight: bold;
+
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.find-button:hover {
+  filter: brightness(0.95);
+}
+
+.find-button:disabled {
+  opacity: 0.6;
+
+  cursor: wait;
+}
+
+.reset-button {
+  width: 100%;
+
+  border: 0;
+
+  padding: 11px;
+
+  margin-top: 8px;
+
+  border-radius: 12px;
+
+  background: #f3f4f6;
+
+  color: #374151;
+
+  cursor: pointer;
+}
+
+/* ==========================
+   ERROR
+========================== */
+
+.error {
+  padding: 12px;
+
+  margin-top: 12px;
+
+  border-radius: 10px;
+
+  color: #991b1b;
+
+  background: #fef2f2;
+
+  border:
+    1px solid #fecaca;
+
+  font-size: 13px;
+}
+
+/* ==========================
+   BEST ROUTE
+========================== */
+
+.best-route {
+  margin-top: 18px;
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ecfdf5,
+      #f0fdf4
+    );
+
+  border:
+    1px solid #bbf7d0;
+}
+
+.best-title {
+  color: #047857;
+
+  font-size: 12px;
+
+  font-weight: bold;
+}
+
+.best-time {
+  margin-top: 7px;
+
+  font-size: 30px;
+
+  font-weight: 800;
+
+  color: #065f46;
+}
+
+.best-distance {
+  color: #047857;
+
+  margin-top: 2px;
+}
+
+.saving {
+  margin-top: 12px;
+
+  padding-top: 10px;
+
+  border-top:
+    1px solid #bbf7d0;
+
+  color: #166534;
+
+  font-size: 13px;
+}
+
+/* ==========================
+   ROUTES
+========================== */
+
+.route-list {
+  margin-top: 20px;
+}
+
+.route-list h3 {
+  margin-bottom: 10px;
+
+  font-size: 16px;
+}
+
+.route {
+  padding: 15px;
+
+  margin-bottom: 10px;
+
+  border:
+    1px solid #e5e7eb;
+
+  border-radius: 13px;
+
+  background: white;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.route:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 15px
+    rgba(0, 0, 0, 0.06);
+}
+
+.route.selected {
+  border:
+    2px solid #2196f3;
+
+  background: #f8fbff;
+}
+
+.route-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.route-top span {
+  padding: 4px 7px;
+
+  border-radius: 5px;
+
+  background: #00c853;
+
+  color: white;
+
+  font-size: 9px;
+
+  font-weight: bold;
+}
+
+.route-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+.route-info b {
+  font-size: 21px;
+}
+
+.route-info span {
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+.route small {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #6b7280;
+}
+
+/* ==========================
+   MAP
+========================== */
+
+.map-wrapper {
+  position: relative;
+
+  flex: 1;
+
+  height: 100%;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.map-card {
+  position: absolute;
+
+  left: 20px;
+  bottom: 20px;
+
+  z-index: 1000;
+
+  padding: 14px 18px;
+
+  background: white;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 20px
+    rgba(0, 0, 0, 0.15);
+
+  font-size: 14px;
+}
+
+.map-card strong {
+  color: #047857;
+
+  font-size: 20px;
+}
+
+.map-card span {
+  color: #6b7280;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 768px) {
+
+  .app {
+    flex-direction: column;
+  }
+
+  .map-wrapper {
+    height: 55%;
+    order: 1;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 45%;
+    order: 2;
+
+    padding: 15px;
+  }
+
+  .brand {
+    margin-bottom: 10px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+  }
+
+  .best-route {
+    padding: 12px;
+  }
+
+  .best-time {
+    font-size: 24px;
+  }
+}
+
